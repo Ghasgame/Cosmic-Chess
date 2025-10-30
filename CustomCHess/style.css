@@ -1,0 +1,120 @@
+/* ======= BODY ======= */
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background: black;          /* fallback background */
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+}
+
+/* ======= STARFIELD ======= */
+#starfield {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: -1;             /* behind everything */
+  pointer-events: none;     /* clicks pass through */
+  overflow: hidden;
+  background: black;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.2; }
+  100% { opacity: 1; }
+}
+
+/* ======= BOARD ======= */
+#board {
+  border-collapse: collapse;
+  margin-top: 20px;
+  box-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+#board td {
+  width: 60px;
+  height: 60px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 2rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+#board .white { background: #1a1a1a; color: white; }
+#board .black { background: #333; color: white; }
+
+#board .highlight {
+  outline: 3px solid #00ffff;
+  box-shadow: 0 0 10px #00ffff;
+}
+
+/* ======= GAME CONTAINER ======= */
+#gameContainer {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+/* ======= KEY ======= */
+#key {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 180px;
+}
+
+.piece-key {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.piece-icon {
+  font-size: 1.5rem;
+}
+
+/* ======= TURN DISPLAY ======= */
+#turn {
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* ======= BUTTONS ======= */
+button {
+  padding: 8px 12px;
+  margin: 5px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  background: #222;
+  color: #0ff;
+  transition: all 0.2s;
+}
+
+button:hover {
+  background: #0ff;
+  color: #000;
+  box-shadow: 0 0 10px #0ff;
+}
+
+/* ======= AESTHETIC BUTTONS ======= */
+#aestheticButtons {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
